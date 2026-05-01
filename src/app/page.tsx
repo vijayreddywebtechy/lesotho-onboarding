@@ -2,6 +2,10 @@
 
 import { Button } from "@/components/ui/button";
 import { ClipboardEdit, FileCheck2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
+import icnFormFill from "@/assets/icons/icn_form_fill.svg";
+import icnDocumentSuccess from "@/assets/icons/icn_document_success.svg";
 
 const taskItems = [
   { id: 1, title: "Entity/Organisation Details" },
@@ -18,6 +22,7 @@ const taskItems = [
 const completedItems = [{ id: 1, title: "Introduction" }];
 
 export default function Home() {
+  const router = useRouter();
   return (
     <div className="bg-background py-8">
       <div className="page-container">
@@ -39,23 +44,26 @@ export default function Home() {
                 }`}
               >
                 <div className="flex items-center gap-4 min-w-0">
-                  <ClipboardEdit
-                    className="shrink-0 w-8 h-8 text-th-primary-500"
-                    strokeWidth={1.5}
+                  <Image
+                    src={icnFormFill}
+                    alt={item.title}
+                    width={32}
+                    height={32}
+                    className="h-8 w-8"
                   />
                   <div className="min-w-0">
                     <p className="text-sm md:text-base font-medium text-th-gray-800 truncate">
                       {item.title}
                     </p>
-                    <p className="text-xs text-th-primary-700 mt-0.5">
+                    <p className="text-xs text-th-primary-700 font-medium mt-0.5">
                       Complete the required fields
                     </p>
                   </div>
                 </div>
                 <Button
-                  variant="outline"
+                  variant="outline-primary"
                   size="primary"
-                  className="shrink-0 uppercase tracking-wider font-medium bg-white border-th-primary-500 text-th-primary-500 hover:border-th-primary-700 hover:bg-th-primary-700 hover:text-white"
+                  className="shrink-0 px-3 py-2 h-auto uppercase tracking-wider font-medium"
                 >
                   Complete
                 </Button>
@@ -78,21 +86,26 @@ export default function Home() {
                 }`}
               >
                 <div className="flex items-center gap-4 min-w-0">
-                  <FileCheck2
-                    className="shrink-0 w-8 h-8 text-green-600"
-                    strokeWidth={1.5}
+                  <Image
+                    src={icnDocumentSuccess}
+                    alt={item.title}
+                    width={32}
+                    height={32}
+                    className="h-8 w-8"
                   />
                   <div className="min-w-0">
                     <p className="text-sm md:text-base font-medium text-th-gray-800 truncate">
                       {item.title}
                     </p>
-                    <p className="text-xs text-green-600 mt-0.5">Completed</p>
+                    <p className="text-xs text-green-600 font-medium mt-0.5">
+                      Completed
+                    </p>
                   </div>
                 </div>
                 <Button
-                  variant="outline"
+                  variant="outline-primary"
                   size="primary"
-                  className="shrink-0 uppercase tracking-wider font-medium bg-white border-th-primary-500 text-th-primary-500 hover:border-th-primary-700 hover:bg-th-primary-700 hover:text-white"
+                  className="shrink-0 px-3 py-2 h-auto uppercase tracking-wider font-medium"
                 >
                   View
                 </Button>
@@ -102,26 +115,24 @@ export default function Home() {
         </div>
 
         {/* Action Bar */}
-        <div className="border border-th-gray-200 px-4 md:px-6 py-4 rounded-xl bg-white flex items-center justify-between gap-4">
+        <div className="border border-th-gray-200 px-4 md:px-6 py-6 rounded-xl bg-white flex items-center justify-between gap-4">
           <Button
             variant="link"
             size="primary"
-            className="uppercase tracking-wide text-th-primary-500 hover:bg-blue-100 hover:no-underline"
+            className="uppercase tracking-wide text-th-primary-500 hover:bg-th-primary-700/10 hover:no-underline"
           >
             Cancel
           </Button>
           <div className="flex items-center gap-3">
-            <Button
-              variant="outline"
-              size="primary"
-              className="uppercase tracking-wide bg-white border-th-primary-500 text-th-primary-500 hover:border-th-primary-700 hover:bg-th-primary-700 hover:text-white"
-            >
+            <Button variant="outline-primary" size="primary">
               Save
             </Button>
             <Button
               variant="primary"
               size="primary"
-              className="uppercase tracking-wide"
+              onClick={() =>
+                router.push("/iom-company/entity-organisation-details")
+              }
             >
               Next
             </Button>
