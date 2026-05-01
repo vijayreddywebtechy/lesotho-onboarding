@@ -5,14 +5,7 @@ import { useRouter } from "next/navigation";
 import { ChevronUp, ChevronDown, CirclePlus } from "lucide-react";
 import type { SingleValue, MultiValue, ActionMeta } from "react-select";
 
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import { PageBreadcrumb } from "@/components/common/PageBreadcrumb";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -143,6 +136,7 @@ function ShareholderCard({
 
       {shareholder.expanded && (
         <>
+        <div className="w-full md:max-w-[964px]">
           {/* Address fields */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5 mt-5">
             <div>
@@ -282,10 +276,11 @@ function ShareholderCard({
                 placeholder="Select"
               />
             </div>
+            </div>
           </div>
 
           <hr className="border-th-gray-200 my-6" />
-
+        <div className="w-full md:max-w-[964px]">
           {/* UBO section */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
             <div>
@@ -329,6 +324,7 @@ function ShareholderCard({
                 />
               </div>
             ))}
+          </div>
           </div>
 
           {canDelete && (
@@ -377,17 +373,7 @@ export default function Page() {
   return (
     <div className="bg-background py-8">
       <div className="page-container">
-        <Breadcrumb className="mb-4">
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>Corporate Shareholder</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageBreadcrumb items={[{ label: "Corporate Shareholder" }]} />
 
         <h1 className="text-2xl md:text-[28px] font-normal text-th-gray-950 leading-tight mb-6">
           Corporate Shareholder

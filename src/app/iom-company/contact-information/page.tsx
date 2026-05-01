@@ -4,18 +4,13 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { SingleValue, MultiValue, ActionMeta } from "react-select";
 
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import { PageBreadcrumb } from "@/components/common/PageBreadcrumb";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import CustomSelect, { type SelectOption } from "@/components/common/CustomSelect";
+import CustomSelect, {
+  type SelectOption,
+} from "@/components/common/CustomSelect";
 import { PhoneInput } from "@/components/common/PhoneInput";
 
 const communicationChannelOptions: SelectOption[] = [
@@ -55,89 +50,81 @@ export default function Page() {
   return (
     <div className="bg-background py-8">
       <div className="page-container">
-        <Breadcrumb className="mb-4">
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>Contact information</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageBreadcrumb items={[{ label: "Contact information" }]} />
 
         <h1 className="text-2xl md:text-[28px] font-normal text-th-gray-950 leading-tight mb-6">
           Contact information
         </h1>
 
         <div className="border border-th-gray-200 rounded-xl bg-white mb-4 px-4 md:px-6 py-6">
-          <h2 className="text-lg md:text-xl font-medium text-th-gray-800 mb-5">
-            Primary Contact Details
-          </h2>
+          <div className="w-full md:max-w-[964px]">
+            <h2 className="text-lg md:text-xl font-medium text-th-gray-800 mb-5">
+              Primary Contact Details
+            </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
-            <div>
-              <Label htmlFor="contact-name">Contact Name</Label>
-              <Input
-                id="contact-name"
-                type="text"
-                placeholder="Please enter"
-                value={contactName}
-                onChange={(e) => setContactName(e.target.value)}
-              />
-            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
+              <div>
+                <Label htmlFor="contact-name">Contact Name</Label>
+                <Input
+                  id="contact-name"
+                  type="text"
+                  placeholder="Please enter"
+                  value={contactName}
+                  onChange={(e) => setContactName(e.target.value)}
+                />
+              </div>
 
-            <div>
-              <Label htmlFor="role">Role</Label>
-              <Input
-                id="role"
-                type="text"
-                placeholder="Please enter"
-                value={role}
-                onChange={(e) => setRole(e.target.value)}
-              />
-            </div>
+              <div>
+                <Label htmlFor="role">Role</Label>
+                <Input
+                  id="role"
+                  type="text"
+                  placeholder="Please enter"
+                  value={role}
+                  onChange={(e) => setRole(e.target.value)}
+                />
+              </div>
 
-            <div>
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="Please enter"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </div>
+              <div>
+                <Label htmlFor="email">Email</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  placeholder="Please enter"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
 
-            <div>
-              <Label>Phone No</Label>
-              <PhoneInput
-                dialCode={dialCode}
-                onDialCodeChange={setDialCode}
-                value={phoneNumber}
-                onValueChange={setPhoneNumber}
-              />
-            </div>
+              <div>
+                <Label>Phone No</Label>
+                <PhoneInput
+                  dialCode={dialCode}
+                  onDialCodeChange={setDialCode}
+                  value={phoneNumber}
+                  onValueChange={setPhoneNumber}
+                />
+              </div>
 
-            <div>
-              <Label>Communication Channel</Label>
-              <CustomSelect
-                options={communicationChannelOptions}
-                value={communicationChannel}
-                onChange={handleSelectChange(setCommunicationChannel)}
-                placeholder="Select"
-              />
-            </div>
+              <div>
+                <Label>Communication Channel</Label>
+                <CustomSelect
+                  options={communicationChannelOptions}
+                  value={communicationChannel}
+                  onChange={handleSelectChange(setCommunicationChannel)}
+                  placeholder="Select"
+                />
+              </div>
 
-            <div>
-              <Label>Marketing Preferences</Label>
-              <CustomSelect
-                options={marketingPreferencesOptions}
-                value={marketingPreferences}
-                onChange={handleSelectChange(setMarketingPreferences)}
-                placeholder="Select"
-              />
+              <div>
+                <Label>Marketing Preferences</Label>
+                <CustomSelect
+                  options={marketingPreferencesOptions}
+                  value={marketingPreferences}
+                  onChange={handleSelectChange(setMarketingPreferences)}
+                  placeholder="Select"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -151,17 +138,12 @@ export default function Page() {
             Cancel
           </Button>
           <div className="flex items-center gap-3">
-            <Button
-              variant="outline-primary"
-              size="primary"
-              
-            >
+            <Button variant="outline-primary" size="primary">
               Save
             </Button>
             <Button
               variant="primary"
               size="primary"
-              
               onClick={() => router.push("/iom-company/ubos-shareholders")}
             >
               Next

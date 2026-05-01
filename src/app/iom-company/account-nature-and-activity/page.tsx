@@ -4,17 +4,12 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { SingleValue, MultiValue, ActionMeta } from "react-select";
 
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import { PageBreadcrumb } from "@/components/common/PageBreadcrumb";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import CustomSelect, { type SelectOption } from "@/components/common/CustomSelect";
+import CustomSelect, {
+  type SelectOption,
+} from "@/components/common/CustomSelect";
 import { CustomSelectWithIcon } from "@/components/common/CustomSelectWithIcon";
 import { CurrencyInput } from "@/components/common/CurrencyInput";
 
@@ -66,8 +61,10 @@ export default function Page() {
   const router = useRouter();
 
   // Account Nature
-  const [mainBusinessActivity, setMainBusinessActivity] = useState<SelectOption | null>(null);
-  const [countryMainBusinessActivity, setCountryMainBusinessActivity] = useState("");
+  const [mainBusinessActivity, setMainBusinessActivity] =
+    useState<SelectOption | null>(null);
+  const [countryMainBusinessActivity, setCountryMainBusinessActivity] =
+    useState("");
 
   // Account Activity
   const [countryTransactional, setCountryTransactional] = useState("");
@@ -88,25 +85,14 @@ export default function Page() {
   function handleSelectChange(setter: (v: SelectOption | null) => void) {
     return (
       newValue: SingleValue<SelectOption> | MultiValue<SelectOption>,
-      _: ActionMeta<SelectOption>
+      _: ActionMeta<SelectOption>,
     ) => setter(newValue as SelectOption | null);
   }
 
   return (
     <div className="bg-background py-8">
       <div className="page-container">
-        {/* Breadcrumb */}
-        <Breadcrumb className="mb-4">
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>Account Nature and Activity</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageBreadcrumb items={[{ label: "Account Nature and Activity" }]} />
 
         {/* Page Title */}
         <h1 className="text-2xl md:text-[28px] font-normal text-th-gray-950 leading-tight mb-6">
@@ -115,119 +101,125 @@ export default function Page() {
 
         {/* Account Nature */}
         <div className="border border-th-gray-200 rounded-xl bg-white mb-4 px-4 md:px-6 py-6">
-          <h2 className="text-lg md:text-xl font-medium text-th-gray-800 mb-5">
-            Account Nature
-          </h2>
+          <div className="w-full md:max-w-[964px]">
+            <h2 className="text-lg md:text-xl font-medium text-th-gray-800 mb-5">
+              Account Nature
+            </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
-            <div>
-              <Label>Main Business Activity</Label>
-              <CustomSelect
-                options={mainBusinessActivityOptions}
-                value={mainBusinessActivity}
-                onChange={handleSelectChange(setMainBusinessActivity)}
-                placeholder="Please enter"
-              />
-            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
+              <div>
+                <Label>Main Business Activity</Label>
+                <CustomSelect
+                  options={mainBusinessActivityOptions}
+                  value={mainBusinessActivity}
+                  onChange={handleSelectChange(setMainBusinessActivity)}
+                  placeholder="Please enter"
+                />
+              </div>
 
-            <div>
-              <Label>Country Main Business Activity</Label>
-              <CustomSelectWithIcon
-                value={countryMainBusinessActivity}
-                onChange={setCountryMainBusinessActivity}
-                placeholder="Select"
-              />
+              <div>
+                <Label>Country Main Business Activity</Label>
+                <CustomSelectWithIcon
+                  value={countryMainBusinessActivity}
+                  onChange={setCountryMainBusinessActivity}
+                  placeholder="Select"
+                />
+              </div>
             </div>
           </div>
         </div>
 
         {/* Account Activity */}
         <div className="border border-th-gray-200 rounded-xl bg-white mb-4 px-4 md:px-6 py-6">
-          <h2 className="text-lg md:text-xl font-medium text-th-gray-800 mb-5">
-            Account Activity
-          </h2>
+          <div className="w-full md:max-w-[964px]">
+            <h2 className="text-lg md:text-xl font-medium text-th-gray-800 mb-5">
+              Account Activity
+            </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
-            {/* Row 1 */}
-            <div>
-              <Label>Country of Main Transactional Activity (≥ 25%)</Label>
-              <CustomSelectWithIcon
-                value={countryTransactional}
-                onChange={setCountryTransactional}
-                placeholder="Select"
-              />
-            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
+              {/* Row 1 */}
+              <div>
+                <Label>Country of Main Transactional Activity (≥ 25%)</Label>
+                <CustomSelectWithIcon
+                  value={countryTransactional}
+                  onChange={setCountryTransactional}
+                  placeholder="Select"
+                />
+              </div>
 
-            <div>
-              <Label>Country of Main Transactional Activity (Higher Risk ≥ 10%)</Label>
-              <CustomSelectWithIcon
-                value={countryHigherRisk}
-                onChange={setCountryHigherRisk}
-                placeholder="Select"
-              />
-            </div>
+              <div>
+                <Label>
+                  Country of Main Transactional Activity (Higher Risk ≥ 10%)
+                </Label>
+                <CustomSelectWithIcon
+                  value={countryHigherRisk}
+                  onChange={setCountryHigherRisk}
+                  placeholder="Select"
+                />
+              </div>
 
-            {/* Row 2 */}
-            <div>
-              <Label>Initial Deposit Value</Label>
-              <CurrencyInput
-                currency={depositCurrency}
-                onCurrencyChange={setDepositCurrency}
-                value={depositValue}
-                onValueChange={setDepositValue}
-              />
-            </div>
+              {/* Row 2 */}
+              <div>
+                <Label>Initial Deposit Value</Label>
+                <CurrencyInput
+                  currency={depositCurrency}
+                  onCurrencyChange={setDepositCurrency}
+                  value={depositValue}
+                  onValueChange={setDepositValue}
+                />
+              </div>
 
-            <div>
-              <Label>Initial Deposit Method</Label>
-              <CustomSelect
-                options={depositMethodOptions}
-                value={depositMethod}
-                onChange={handleSelectChange(setDepositMethod)}
-                placeholder="Select"
-              />
-            </div>
+              <div>
+                <Label>Initial Deposit Method</Label>
+                <CustomSelect
+                  options={depositMethodOptions}
+                  value={depositMethod}
+                  onChange={handleSelectChange(setDepositMethod)}
+                  placeholder="Select"
+                />
+              </div>
 
-            {/* Row 3 */}
-            <div>
-              <Label>Anticipated / Actual ANNUAL Turnover</Label>
-              <CurrencyInput
-                currency={turnoverCurrency}
-                onCurrencyChange={setTurnoverCurrency}
-                value={turnoverValue}
-                onValueChange={setTurnoverValue}
-              />
-            </div>
+              {/* Row 3 */}
+              <div>
+                <Label>Anticipated / Actual ANNUAL Turnover</Label>
+                <CurrencyInput
+                  currency={turnoverCurrency}
+                  onCurrencyChange={setTurnoverCurrency}
+                  value={turnoverValue}
+                  onValueChange={setTurnoverValue}
+                />
+              </div>
 
-            <div>
-              <Label>Anticipated / Actual Monthly Volume</Label>
-              <CustomSelect
-                options={monthlyVolumeOptions}
-                value={monthlyVolume}
-                onChange={handleSelectChange(setMonthlyVolume)}
-                placeholder="Select"
-              />
-            </div>
+              <div>
+                <Label>Anticipated / Actual Monthly Volume</Label>
+                <CustomSelect
+                  options={monthlyVolumeOptions}
+                  value={monthlyVolume}
+                  onChange={handleSelectChange(setMonthlyVolume)}
+                  placeholder="Select"
+                />
+              </div>
 
-            {/* Row 4 */}
-            <div>
-              <Label>Anticipated / Actual Monthly Value</Label>
-              <CurrencyInput
-                currency={monthlyValueCurrency}
-                onCurrencyChange={setMonthlyValueCurrency}
-                value={monthlyValue}
-                onValueChange={setMonthlyValue}
-              />
-            </div>
+              {/* Row 4 */}
+              <div>
+                <Label>Anticipated / Actual Monthly Value</Label>
+                <CurrencyInput
+                  currency={monthlyValueCurrency}
+                  onCurrencyChange={setMonthlyValueCurrency}
+                  value={monthlyValue}
+                  onValueChange={setMonthlyValue}
+                />
+              </div>
 
-            <div>
-              <Label>Top Five Nature of Payment Type</Label>
-              <CustomSelect
-                options={paymentTypeOptions}
-                value={paymentType}
-                onChange={handleSelectChange(setPaymentType)}
-                placeholder="Select"
-              />
+              <div>
+                <Label>Top Five Nature of Payment Type</Label>
+                <CustomSelect
+                  options={paymentTypeOptions}
+                  value={paymentType}
+                  onChange={handleSelectChange(setPaymentType)}
+                  placeholder="Select"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -242,17 +234,12 @@ export default function Page() {
             Cancel
           </Button>
           <div className="flex items-center gap-3">
-            <Button
-              variant="outline-primary"
-              size="primary"
-              
-            >
+            <Button variant="outline-primary" size="primary">
               Save
             </Button>
             <Button
               variant="primary"
               size="primary"
-              
               onClick={() => router.push("/iom-company/contact-information")}
             >
               Next

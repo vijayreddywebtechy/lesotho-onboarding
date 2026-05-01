@@ -2,14 +2,7 @@
 
 import { useRouter } from "next/navigation";
 
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import { PageBreadcrumb } from "@/components/common/PageBreadcrumb";
 import { Button } from "@/components/ui/button";
 
 export default function Page() {
@@ -18,17 +11,7 @@ export default function Page() {
   return (
     <div className="bg-background py-8">
       <div className="page-container">
-        <Breadcrumb className="mb-4">
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>Good to know</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageBreadcrumb items={[{ label: "Good to know" }]} />
 
         <h1 className="text-2xl md:text-[28px] font-normal text-th-gray-950 leading-tight mb-6">
           Good to know
@@ -177,7 +160,7 @@ export default function Page() {
             variant="primary"
             size="primary"
             
-            onClick={() => router.push("/iom-company/instructions-guidance")}
+            onClick={() => router.push("/iom-company/application-dashboard")}
           >
             Next
           </Button>

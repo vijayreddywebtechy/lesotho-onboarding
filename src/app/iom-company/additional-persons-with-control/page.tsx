@@ -5,19 +5,14 @@ import { useRouter } from "next/navigation";
 import { ChevronUp, ChevronDown, CirclePlus } from "lucide-react";
 import type { SingleValue, MultiValue, ActionMeta } from "react-select";
 
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import { PageBreadcrumb } from "@/components/common/PageBreadcrumb";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import CustomSelect, { type SelectOption } from "@/components/common/CustomSelect";
+import CustomSelect, {
+  type SelectOption,
+} from "@/components/common/CustomSelect";
 import { CustomSelectWithIcon } from "@/components/common/CustomSelectWithIcon";
 import { DatePicker } from "@/components/common/DatePicker";
 
@@ -159,257 +154,260 @@ function PersonCard({
 
       {person.expanded && (
         <>
-          {/* Name row: Title + First Name | Middle Name */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5 mt-5">
-            <div className="flex items-end gap-3">
-              <div className="w-28 shrink-0">
-                <Label>Tittle</Label>
-                <CustomSelect
-                  options={titleOptions}
-                  value={person.title}
-                  onChange={sel("title")}
-                  placeholder="Select"
-                />
+          <div className="w-full md:max-w-[964px]">
+            {/* Name row: Title + First Name | Middle Name */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5 mt-5">
+              <div className="flex items-end gap-3">
+                <div className="w-28 shrink-0">
+                  <Label>Tittle</Label>
+                  <CustomSelect
+                    options={titleOptions}
+                    value={person.title}
+                    onChange={sel("title")}
+                    placeholder="Select"
+                  />
+                </div>
+                <div className="flex-1">
+                  <Label htmlFor={`${person.id}-first-name`}>First Name</Label>
+                  <Input
+                    id={`${person.id}-first-name`}
+                    type="text"
+                    placeholder="Please enter"
+                    value={person.firstName}
+                    onChange={(e) =>
+                      onChange(person.id, "firstName", e.target.value)
+                    }
+                  />
+                </div>
               </div>
-              <div className="flex-1">
-                <Label htmlFor={`${person.id}-first-name`}>First Name</Label>
+
+              <div>
+                <Label htmlFor={`${person.id}-middle-name`}>Middle Name</Label>
                 <Input
-                  id={`${person.id}-first-name`}
+                  id={`${person.id}-middle-name`}
                   type="text"
                   placeholder="Please enter"
-                  value={person.firstName}
+                  value={person.middleName}
                   onChange={(e) =>
-                    onChange(person.id, "firstName", e.target.value)
+                    onChange(person.id, "middleName", e.target.value)
+                  }
+                />
+              </div>
+
+              <div>
+                <Label htmlFor={`${person.id}-surname`}>Surname</Label>
+                <Input
+                  id={`${person.id}-surname`}
+                  type="text"
+                  placeholder="Please enter"
+                  value={person.surname}
+                  onChange={(e) =>
+                    onChange(person.id, "surname", e.target.value)
+                  }
+                />
+              </div>
+
+              <div>
+                <Label htmlFor={`${person.id}-former-name`}>
+                  Former name, such as maiden name or name previously used -
+                  please state if none
+                </Label>
+                <Input
+                  id={`${person.id}-former-name`}
+                  type="text"
+                  placeholder="Please enter"
+                  value={person.formerName}
+                  onChange={(e) =>
+                    onChange(person.id, "formerName", e.target.value)
                   }
                 />
               </div>
             </div>
 
-            <div>
-              <Label htmlFor={`${person.id}-middle-name`}>Middle Name</Label>
-              <Input
-                id={`${person.id}-middle-name`}
-                type="text"
-                placeholder="Please enter"
-                value={person.middleName}
-                onChange={(e) =>
-                  onChange(person.id, "middleName", e.target.value)
-                }
-              />
-            </div>
+            {/* Address */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5 mt-5">
+              <div>
+                <Label htmlFor={`${person.id}-premises`}>
+                  Premisses / Building Name &amp; No
+                </Label>
+                <Input
+                  id={`${person.id}-premises`}
+                  type="text"
+                  placeholder="Please enter"
+                  value={person.premises}
+                  onChange={(e) =>
+                    onChange(person.id, "premises", e.target.value)
+                  }
+                />
+              </div>
 
-            <div>
-              <Label htmlFor={`${person.id}-surname`}>Surname</Label>
-              <Input
-                id={`${person.id}-surname`}
-                type="text"
-                placeholder="Please enter"
-                value={person.surname}
-                onChange={(e) =>
-                  onChange(person.id, "surname", e.target.value)
-                }
-              />
-            </div>
+              <div>
+                <Label htmlFor={`${person.id}-street`}>Street Name</Label>
+                <Input
+                  id={`${person.id}-street`}
+                  type="text"
+                  placeholder="Please enter"
+                  value={person.streetName}
+                  onChange={(e) =>
+                    onChange(person.id, "streetName", e.target.value)
+                  }
+                />
+              </div>
 
-            <div>
-              <Label htmlFor={`${person.id}-former-name`}>
-                Former name, such as maiden name or name previously used -
-                please state if none
-              </Label>
-              <Input
-                id={`${person.id}-former-name`}
-                type="text"
-                placeholder="Please enter"
-                value={person.formerName}
-                onChange={(e) =>
-                  onChange(person.id, "formerName", e.target.value)
-                }
-              />
-            </div>
-          </div>
+              <div>
+                <Label htmlFor={`${person.id}-city`}>City/Town</Label>
+                <Input
+                  id={`${person.id}-city`}
+                  type="text"
+                  placeholder="Please enter"
+                  value={person.city}
+                  onChange={(e) => onChange(person.id, "city", e.target.value)}
+                />
+              </div>
 
-          {/* Address */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5 mt-5">
-            <div>
-              <Label htmlFor={`${person.id}-premises`}>
-                Premisses / Building Name &amp; No
-              </Label>
-              <Input
-                id={`${person.id}-premises`}
-                type="text"
-                placeholder="Please enter"
-                value={person.premises}
-                onChange={(e) =>
-                  onChange(person.id, "premises", e.target.value)
-                }
-              />
-            </div>
+              <div>
+                <Label htmlFor={`${person.id}-county`}>County/District</Label>
+                <Input
+                  id={`${person.id}-county`}
+                  type="text"
+                  placeholder="Please enter"
+                  value={person.county}
+                  onChange={(e) =>
+                    onChange(person.id, "county", e.target.value)
+                  }
+                />
+              </div>
 
-            <div>
-              <Label htmlFor={`${person.id}-street`}>Street Name</Label>
-              <Input
-                id={`${person.id}-street`}
-                type="text"
-                placeholder="Please enter"
-                value={person.streetName}
-                onChange={(e) =>
-                  onChange(person.id, "streetName", e.target.value)
-                }
-              />
-            </div>
+              <div>
+                <Label>Country</Label>
+                <CustomSelectWithIcon
+                  value={person.country}
+                  onChange={(v) => onChange(person.id, "country", v)}
+                  placeholder="Select"
+                />
+              </div>
 
-            <div>
-              <Label htmlFor={`${person.id}-city`}>City/Town</Label>
-              <Input
-                id={`${person.id}-city`}
-                type="text"
-                placeholder="Please enter"
-                value={person.city}
-                onChange={(e) => onChange(person.id, "city", e.target.value)}
-              />
-            </div>
-
-            <div>
-              <Label htmlFor={`${person.id}-county`}>County/District</Label>
-              <Input
-                id={`${person.id}-county`}
-                type="text"
-                placeholder="Please enter"
-                value={person.county}
-                onChange={(e) =>
-                  onChange(person.id, "county", e.target.value)
-                }
-              />
-            </div>
-
-            <div>
-              <Label>Country</Label>
-              <CustomSelectWithIcon
-                value={person.country}
-                onChange={(v) => onChange(person.id, "country", v)}
-                placeholder="Select"
-              />
-            </div>
-
-            <div>
-              <Label htmlFor={`${person.id}-postcode`}>
-                Post Code/Zip Code
-              </Label>
-              <Input
-                id={`${person.id}-postcode`}
-                type="text"
-                placeholder="Please enter"
-                value={person.postCode}
-                onChange={(e) =>
-                  onChange(person.id, "postCode", e.target.value)
-                }
-              />
+              <div>
+                <Label htmlFor={`${person.id}-postcode`}>
+                  Post Code/Zip Code
+                </Label>
+                <Input
+                  id={`${person.id}-postcode`}
+                  type="text"
+                  placeholder="Please enter"
+                  value={person.postCode}
+                  onChange={(e) =>
+                    onChange(person.id, "postCode", e.target.value)
+                  }
+                />
+              </div>
             </div>
           </div>
 
           <hr className="border-th-gray-200 my-6" />
+          <div className="w-full md:max-w-[964px]">
+            {/* DOB + Nationality + Unique ID */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
+              <div>
+                <Label>Date of birth</Label>
+                <DatePicker
+                  value={person.dateOfBirth}
+                  onChange={(d) => onChange(person.id, "dateOfBirth", d)}
+                  placeholder="Select"
+                />
+              </div>
 
-          {/* DOB + Nationality + Unique ID */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
-            <div>
-              <Label>Date of birth</Label>
-              <DatePicker
-                value={person.dateOfBirth}
-                onChange={(d) => onChange(person.id, "dateOfBirth", d)}
-                placeholder="Select"
-              />
-            </div>
+              <div>
+                <Label>Nationality</Label>
+                <CustomSelectWithIcon
+                  value={person.nationality}
+                  onChange={(v) => onChange(person.id, "nationality", v)}
+                  placeholder="Select"
+                />
+              </div>
 
-            <div>
-              <Label>Nationality</Label>
-              <CustomSelectWithIcon
-                value={person.nationality}
-                onChange={(v) => onChange(person.id, "nationality", v)}
-                placeholder="Select"
-              />
-            </div>
-
-            <div>
-              <Label htmlFor={`${person.id}-uid`}>
-                Unique Identification Number
-              </Label>
-              <Input
-                id={`${person.id}-uid`}
-                type="text"
-                placeholder="Please enter"
-                value={person.uniqueIdNumber}
-                onChange={(e) =>
-                  onChange(person.id, "uniqueIdNumber", e.target.value)
-                }
-              />
+              <div>
+                <Label htmlFor={`${person.id}-uid`}>
+                  Unique Identification Number
+                </Label>
+                <Input
+                  id={`${person.id}-uid`}
+                  type="text"
+                  placeholder="Please enter"
+                  value={person.uniqueIdNumber}
+                  onChange={(e) =>
+                    onChange(person.id, "uniqueIdNumber", e.target.value)
+                  }
+                />
+              </div>
             </div>
           </div>
 
           <hr className="border-th-gray-200 my-6" />
+          <div className="w-full md:max-w-[964px]">
+            {/* Roles + Ownership + Tax ID */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
+              <div>
+                <Label>Primary Role</Label>
+                <CustomSelect
+                  options={roleOptions}
+                  value={person.primaryRole}
+                  onChange={sel("primaryRole")}
+                  placeholder="Please enter"
+                />
+              </div>
 
-          {/* Roles + Ownership + Tax ID */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
-            <div>
-              <Label>Primary Role</Label>
-              <CustomSelect
-                options={roleOptions}
-                value={person.primaryRole}
-                onChange={sel("primaryRole")}
-                placeholder="Please enter"
-              />
-            </div>
+              <div>
+                <Label>Secondary Role</Label>
+                <CustomSelect
+                  options={roleOptions}
+                  value={person.secondaryRole}
+                  onChange={sel("secondaryRole")}
+                  placeholder="Please enter"
+                />
+              </div>
 
-            <div>
-              <Label>Secondary Role</Label>
-              <CustomSelect
-                options={roleOptions}
-                value={person.secondaryRole}
-                onChange={sel("secondaryRole")}
-                placeholder="Please enter"
-              />
-            </div>
+              <div>
+                <Label>Tertiary Role</Label>
+                <CustomSelect
+                  options={roleOptions}
+                  value={person.tertiaryRole}
+                  onChange={sel("tertiaryRole")}
+                  placeholder="Please enter"
+                />
+              </div>
 
-            <div>
-              <Label>Tertiary Role</Label>
-              <CustomSelect
-                options={roleOptions}
-                value={person.tertiaryRole}
-                onChange={sel("tertiaryRole")}
-                placeholder="Please enter"
-              />
-            </div>
+              <div>
+                <Label htmlFor={`${person.id}-ownership`}>
+                  Ownership percentage
+                </Label>
+                <Input
+                  id={`${person.id}-ownership`}
+                  type="text"
+                  placeholder="Please enter"
+                  value={person.ownershipPercentage}
+                  onChange={(e) =>
+                    onChange(person.id, "ownershipPercentage", e.target.value)
+                  }
+                />
+              </div>
 
-            <div>
-              <Label htmlFor={`${person.id}-ownership`}>
-                Ownership percentage
-              </Label>
-              <Input
-                id={`${person.id}-ownership`}
-                type="text"
-                placeholder="Please enter"
-                value={person.ownershipPercentage}
-                onChange={(e) =>
-                  onChange(person.id, "ownershipPercentage", e.target.value)
-                }
-              />
-            </div>
-
-            <div>
-              <Label htmlFor={`${person.id}-tax-id`}>
-                Tax Identification Number
-              </Label>
-              <Input
-                id={`${person.id}-tax-id`}
-                type="text"
-                placeholder="Please enter"
-                value={person.taxIdNumber}
-                onChange={(e) =>
-                  onChange(person.id, "taxIdNumber", e.target.value)
-                }
-              />
+              <div>
+                <Label htmlFor={`${person.id}-tax-id`}>
+                  Tax Identification Number
+                </Label>
+                <Input
+                  id={`${person.id}-tax-id`}
+                  type="text"
+                  placeholder="Please enter"
+                  value={person.taxIdNumber}
+                  onChange={(e) =>
+                    onChange(person.id, "taxIdNumber", e.target.value)
+                  }
+                />
+              </div>
             </div>
           </div>
-
           <hr className="border-th-gray-200 my-6" />
 
           {/* Exposure checkboxes */}
@@ -483,17 +481,9 @@ export default function Page() {
   return (
     <div className="bg-background py-8">
       <div className="page-container">
-        <Breadcrumb className="mb-4">
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>Additional Persons with Control</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageBreadcrumb
+          items={[{ label: "Additional Persons with Control" }]}
+        />
 
         <h1 className="text-2xl md:text-[28px] font-normal text-th-gray-950 leading-tight mb-6">
           Additional Persons with Control
@@ -533,17 +523,12 @@ export default function Page() {
             Cancel
           </Button>
           <div className="flex items-center gap-3">
-            <Button
-              variant="outline-primary"
-              size="primary"
-              
-            >
+            <Button variant="outline-primary" size="primary">
               Save
             </Button>
             <Button
               variant="primary"
               size="primary"
-              
               onClick={() => router.push("/iom-company/tax-status")}
             >
               Next

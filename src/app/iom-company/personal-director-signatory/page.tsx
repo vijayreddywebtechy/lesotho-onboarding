@@ -5,14 +5,7 @@ import { useRouter } from "next/navigation";
 import { ChevronUp, ChevronDown, CirclePlus } from "lucide-react";
 import type { SingleValue, MultiValue, ActionMeta } from "react-select";
 
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import { PageBreadcrumb } from "@/components/common/PageBreadcrumb";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -157,6 +150,7 @@ function PersonCard({
 
       {person.expanded && (
         <>
+        <div className="w-full md:max-w-[964px]">
           {/* Name row: Title + First Name | Middle Name */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5 mt-5">
             <div className="flex items-end gap-3">
@@ -303,10 +297,11 @@ function PersonCard({
                 }
               />
             </div>
+            </div>
           </div>
 
           <hr className="border-th-gray-200 my-6" />
-
+          <div className="w-full md:max-w-[964px]">
           {/* DOB + Nationality + Unique ID */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
             <div>
@@ -341,10 +336,11 @@ function PersonCard({
                 }
               />
             </div>
+            </div>
           </div>
 
           <hr className="border-th-gray-200 my-6" />
-
+          <div className="w-full md:max-w-[964px]">
           {/* Roles + Ownership + Tax ID */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
             <div>
@@ -406,6 +402,7 @@ function PersonCard({
                 }
               />
             </div>
+          </div>
           </div>
 
           <hr className="border-th-gray-200 my-6" />
@@ -481,17 +478,7 @@ export default function Page() {
   return (
     <div className="bg-background py-8">
       <div className="page-container">
-        <Breadcrumb className="mb-4">
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>Personal Director / Signatory</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageBreadcrumb items={[{ label: "Personal Director / Signatory" }]} />
 
         <h1 className="text-2xl md:text-[28px] font-normal text-th-gray-950 leading-tight mb-6">
           Personal Director / Signatory

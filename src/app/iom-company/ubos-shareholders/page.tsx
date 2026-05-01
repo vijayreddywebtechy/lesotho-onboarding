@@ -5,18 +5,13 @@ import { useRouter } from "next/navigation";
 import type { SingleValue, MultiValue, ActionMeta } from "react-select";
 import { Info } from "lucide-react";
 
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import { PageBreadcrumb } from "@/components/common/PageBreadcrumb";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import CustomSelect, { type SelectOption } from "@/components/common/CustomSelect";
+import CustomSelect, {
+  type SelectOption,
+} from "@/components/common/CustomSelect";
 
 const countOptions: SelectOption[] = Array.from({ length: 11 }, (_, i) => ({
   value: String(i),
@@ -46,25 +41,18 @@ export default function Page() {
   return (
     <div className="bg-background py-8">
       <div className="page-container">
-        <Breadcrumb className="mb-4">
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>
-                Ultimate Beneficial Owners (UBOs) and Shareholders
-              </BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageBreadcrumb
+          items={[
+            { label: "Ultimate Beneficial Owners (UBOs) and Shareholders" },
+          ]}
+        />
 
         <h1 className="text-2xl md:text-[28px] font-normal text-th-gray-950 leading-tight mb-6">
           Ultimate Beneficial Owners (UBOs) and Shareholders
         </h1>
 
         <div className="border border-th-gray-200 rounded-xl bg-white mb-4 px-4 md:px-6 py-6">
+          <div className="w-full md:max-w-[964px]">
           {/* Shareholder counts */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5 mb-6">
             <div>
@@ -107,6 +95,7 @@ export default function Page() {
               />
             </div>
           </div>
+          </div>
 
           <hr className="border-th-gray-200 mb-6" />
 
@@ -124,13 +113,19 @@ export default function Page() {
             >
               <div className="flex items-center gap-2">
                 <RadioGroupItem value="yes" id="otherControl-yes" />
-                <Label htmlFor="otherControl-yes" className="text-sm md:text-base text-th-gray-700 cursor-pointer mb-0">
+                <Label
+                  htmlFor="otherControl-yes"
+                  className="text-sm md:text-base text-th-gray-700 cursor-pointer mb-0"
+                >
                   Yes
                 </Label>
               </div>
               <div className="flex items-center gap-2">
                 <RadioGroupItem value="no" id="otherControl-no" />
-                <Label htmlFor="otherControl-no" className="text-sm md:text-base text-th-gray-700 cursor-pointer mb-0">
+                <Label
+                  htmlFor="otherControl-no"
+                  className="text-sm md:text-base text-th-gray-700 cursor-pointer mb-0"
+                >
                   No
                 </Label>
               </div>
@@ -164,17 +159,12 @@ export default function Page() {
             Cancel
           </Button>
           <div className="flex items-center gap-3">
-            <Button
-              variant="outline-primary"
-              size="primary"
-              
-            >
+            <Button variant="outline-primary" size="primary">
               Save
             </Button>
             <Button
               variant="primary"
               size="primary"
-              
               onClick={() => router.push("/iom-company/corporate-director")}
             >
               Next

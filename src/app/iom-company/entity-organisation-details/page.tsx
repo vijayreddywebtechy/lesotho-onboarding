@@ -4,14 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { SingleValue, MultiValue, ActionMeta } from "react-select";
 
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import { PageBreadcrumb } from "@/components/common/PageBreadcrumb";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -63,18 +56,7 @@ export default function Page() {
   return (
     <div className="bg-background py-8">
       <div className="page-container">
-        {/* Breadcrumb */}
-        <Breadcrumb className="mb-4">
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>Entity/Organisation Detail</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageBreadcrumb items={[{ label: "Entity/Organisation Detail" }]} />
 
         {/* Page Title */}
         <h1 className="text-2xl md:text-[28px] font-normal text-th-gray-950 leading-tight mb-6">
@@ -86,7 +68,7 @@ export default function Page() {
           <h2 className="text-lg md:text-xl font-medium text-th-gray-800 mb-5">
             Entity/Organisation Details
           </h2>
-
+          <div className="w-full md:max-w-[964px]">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
             {/* Name */}
             <div>
@@ -175,6 +157,7 @@ export default function Page() {
                 placeholder="Select"
               />
             </div>
+          </div>
           </div>
         </div>
 

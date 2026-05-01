@@ -2,14 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import { PageBreadcrumb } from "@/components/common/PageBreadcrumb";
 import { CustomSelectWithIcon } from "@/components/common/CustomSelectWithIcon";
 import CustomSelect, { SelectOption } from "@/components/common/CustomSelect";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -139,17 +132,7 @@ export default function Page() {
   return (
     <div className="bg-th-gray-100 py-8">
       <div className="page-container">
-        <Breadcrumb className="mb-4">
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>Before we start</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageBreadcrumb items={[{ label: "Before we start" }]} />
 
         <h1 className="text-2xl md:text-[28px] font-normal text-th-gray-950 leading-tight mb-6">
           Before we start
@@ -161,39 +144,43 @@ export default function Page() {
             Basic Details
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
-            <div>
-              <Label htmlFor="jurisdiction">Jurisdiction</Label>
-              <CustomSelectWithIcon
-                value={jurisdiction}
-                onChange={setJurisdiction}
-                placeholder="Please enter"
-              />
+          <div className="w-full md:max-w-[964px]">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+              <div>
+                <Label htmlFor="jurisdiction">Jurisdiction</Label>
+                <CustomSelectWithIcon
+                  value={jurisdiction}
+                  onChange={setJurisdiction}
+                  placeholder="Please enter"
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="entity-type">Entity Type</Label>
+                <CustomSelect
+                  options={entityTypeOptions}
+                  value={entityType}
+                  onChange={handleEntityTypeChange}
+                  placeholder="Select"
+                />
+              </div>
             </div>
 
-            <div>
-              <Label htmlFor="entity-type">Entity Type</Label>
-              <CustomSelect
-                options={entityTypeOptions}
-                value={entityType}
-                onChange={handleEntityTypeChange}
-                placeholder="Select"
+            <div className="flex items-center gap-2">
+              <Checkbox
+                id="intermediary"
+                checked={isIntermediary}
+                onCheckedChange={(checked) =>
+                  setIsIntermediary(checked === true)
+                }
               />
+              <Label
+                htmlFor="intermediary"
+                className="text-sm cursor-pointer select-none mb-0"
+              >
+                Are you an intermediary to the company
+              </Label>
             </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <Checkbox
-              id="intermediary"
-              checked={isIntermediary}
-              onCheckedChange={(checked) => setIsIntermediary(checked === true)}
-            />
-            <Label
-              htmlFor="intermediary"
-              className="text-sm cursor-pointer select-none mb-0"
-            >
-              Are you an intermediary to the company
-            </Label>
           </div>
         </div>
 
@@ -219,7 +206,7 @@ export default function Page() {
             <Button
               variant="primary"
               size="primary"
-              onClick={() => router.push("/iom-company/good-to-know")}
+              onClick={() => router.push("/iom-company/instructions-guidance")}
             >
               Next
             </Button>

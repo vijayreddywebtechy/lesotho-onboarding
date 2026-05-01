@@ -4,14 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ChevronUp, ChevronDown, CirclePlus } from "lucide-react";
 
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import { PageBreadcrumb } from "@/components/common/PageBreadcrumb";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -100,139 +93,141 @@ function DirectorCard({
       {/* Card body */}
       {director.expanded && (
         <>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5 mt-5">
-            <div>
-              <Label htmlFor={`${director.id}-company-name`}>
-                Company name
-              </Label>
-              <Input
-                id={`${director.id}-company-name`}
-                type="text"
-                placeholder="Please enter"
-                value={director.companyName}
-                onChange={(e) =>
-                  onFieldChange(director.id, "companyName", e.target.value)
-                }
-              />
-            </div>
+          <div className="w-full md:max-w-[964px]">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5 mt-5">
+              <div>
+                <Label htmlFor={`${director.id}-company-name`}>
+                  Company name
+                </Label>
+                <Input
+                  id={`${director.id}-company-name`}
+                  type="text"
+                  placeholder="Please enter"
+                  value={director.companyName}
+                  onChange={(e) =>
+                    onFieldChange(director.id, "companyName", e.target.value)
+                  }
+                />
+              </div>
 
-            <div>
-              <Label htmlFor={`${director.id}-reg-number`}>
-                Registration number
-              </Label>
-              <Input
-                id={`${director.id}-reg-number`}
-                type="text"
-                placeholder="Please enter"
-                value={director.registrationNumber}
-                onChange={(e) =>
-                  onFieldChange(
-                    director.id,
-                    "registrationNumber",
-                    e.target.value,
-                  )
-                }
-              />
-            </div>
+              <div>
+                <Label htmlFor={`${director.id}-reg-number`}>
+                  Registration number
+                </Label>
+                <Input
+                  id={`${director.id}-reg-number`}
+                  type="text"
+                  placeholder="Please enter"
+                  value={director.registrationNumber}
+                  onChange={(e) =>
+                    onFieldChange(
+                      director.id,
+                      "registrationNumber",
+                      e.target.value,
+                    )
+                  }
+                />
+              </div>
 
-            <div>
-              <Label htmlFor={`${director.id}-premises`}>
-                Premisses / Building Name &amp; No
-              </Label>
-              <Input
-                id={`${director.id}-premises`}
-                type="text"
-                placeholder="Please enter"
-                value={director.premises}
-                onChange={(e) =>
-                  onFieldChange(director.id, "premises", e.target.value)
-                }
-              />
-            </div>
+              <div>
+                <Label htmlFor={`${director.id}-premises`}>
+                  Premisses / Building Name &amp; No
+                </Label>
+                <Input
+                  id={`${director.id}-premises`}
+                  type="text"
+                  placeholder="Please enter"
+                  value={director.premises}
+                  onChange={(e) =>
+                    onFieldChange(director.id, "premises", e.target.value)
+                  }
+                />
+              </div>
 
-            <div>
-              <Label htmlFor={`${director.id}-street`}>Street Name</Label>
-              <Input
-                id={`${director.id}-street`}
-                type="text"
-                placeholder="Please enter"
-                value={director.streetName}
-                onChange={(e) =>
-                  onFieldChange(director.id, "streetName", e.target.value)
-                }
-              />
-            </div>
+              <div>
+                <Label htmlFor={`${director.id}-street`}>Street Name</Label>
+                <Input
+                  id={`${director.id}-street`}
+                  type="text"
+                  placeholder="Please enter"
+                  value={director.streetName}
+                  onChange={(e) =>
+                    onFieldChange(director.id, "streetName", e.target.value)
+                  }
+                />
+              </div>
 
-            <div>
-              <Label htmlFor={`${director.id}-city`}>City/Town</Label>
-              <Input
-                id={`${director.id}-city`}
-                type="text"
-                placeholder="Please enter"
-                value={director.city}
-                onChange={(e) =>
-                  onFieldChange(director.id, "city", e.target.value)
-                }
-              />
-            </div>
+              <div>
+                <Label htmlFor={`${director.id}-city`}>City/Town</Label>
+                <Input
+                  id={`${director.id}-city`}
+                  type="text"
+                  placeholder="Please enter"
+                  value={director.city}
+                  onChange={(e) =>
+                    onFieldChange(director.id, "city", e.target.value)
+                  }
+                />
+              </div>
 
-            <div>
-              <Label htmlFor={`${director.id}-county`}>County/District</Label>
-              <Input
-                id={`${director.id}-county`}
-                type="text"
-                placeholder="Please enter"
-                value={director.county}
-                onChange={(e) =>
-                  onFieldChange(director.id, "county", e.target.value)
-                }
-              />
-            </div>
+              <div>
+                <Label htmlFor={`${director.id}-county`}>County/District</Label>
+                <Input
+                  id={`${director.id}-county`}
+                  type="text"
+                  placeholder="Please enter"
+                  value={director.county}
+                  onChange={(e) =>
+                    onFieldChange(director.id, "county", e.target.value)
+                  }
+                />
+              </div>
 
-            <div>
-              <Label>Country</Label>
-              <CustomSelectWithIcon
-                value={director.country}
-                onChange={(v) => onFieldChange(director.id, "country", v)}
-                placeholder="Select"
-              />
-            </div>
+              <div>
+                <Label>Country</Label>
+                <CustomSelectWithIcon
+                  value={director.country}
+                  onChange={(v) => onFieldChange(director.id, "country", v)}
+                  placeholder="Select"
+                />
+              </div>
 
-            <div>
-              <Label htmlFor={`${director.id}-postcode`}>
-                Post Code/Zip Code
-              </Label>
-              <Input
-                id={`${director.id}-postcode`}
-                type="text"
-                placeholder="Please enter"
-                value={director.postCode}
-                onChange={(e) =>
-                  onFieldChange(director.id, "postCode", e.target.value)
-                }
-              />
-            </div>
+              <div>
+                <Label htmlFor={`${director.id}-postcode`}>
+                  Post Code/Zip Code
+                </Label>
+                <Input
+                  id={`${director.id}-postcode`}
+                  type="text"
+                  placeholder="Please enter"
+                  value={director.postCode}
+                  onChange={(e) =>
+                    onFieldChange(director.id, "postCode", e.target.value)
+                  }
+                />
+              </div>
 
-            <div>
-              <Label>Date of incorporation</Label>
-              <DatePicker
-                value={director.dateOfIncorporation}
-                onChange={(d) =>
-                  onFieldChange(director.id, "dateOfIncorporation", d)
-                }
-                placeholder="Select"
-              />
-            </div>
+              <div>
+                <Label>Date of incorporation</Label>
+                <DatePicker
+                  value={director.dateOfIncorporation}
+                  onChange={(d) =>
+                    onFieldChange(director.id, "dateOfIncorporation", d)
+                  }
+                  placeholder="Select"
+                />
+              </div>
 
-            <div>
-              <Label>Place of incorporation</Label>
-              <CustomSelectWithIcon
-                value={director.placeOfIncorporation}
-                onChange={(v) =>
-                  onFieldChange(director.id, "placeOfIncorporation", v)
-                }
-                placeholder="Select"
-              />
+              <div>
+                <Label>Place of incorporation</Label>
+                <CustomSelectWithIcon
+                  value={director.placeOfIncorporation}
+                  onChange={(v) =>
+                    onFieldChange(director.id, "placeOfIncorporation", v)
+                  }
+                  placeholder="Select"
+                />
+              </div>
             </div>
           </div>
 
@@ -286,17 +281,7 @@ export default function Page() {
   return (
     <div className="bg-background py-8">
       <div className="page-container">
-        <Breadcrumb className="mb-4">
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>Corporate Director</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageBreadcrumb items={[{ label: "Corporate Director" }]} />
 
         <h1 className="text-2xl md:text-[28px] font-normal text-th-gray-950 leading-tight mb-6">
           Corporate Director
@@ -335,17 +320,12 @@ export default function Page() {
             Cancel
           </Button>
           <div className="flex items-center gap-3">
-            <Button
-              variant="outline-primary"
-              size="primary"
-              
-            >
+            <Button variant="outline-primary" size="primary">
               Save
             </Button>
             <Button
               variant="primary"
               size="primary"
-              
               onClick={() => router.push("/iom-company/corporate-shareholder")}
             >
               Next

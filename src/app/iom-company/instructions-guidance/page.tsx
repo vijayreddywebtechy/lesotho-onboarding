@@ -1,13 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import { PageBreadcrumb } from "@/components/common/PageBreadcrumb";
 import { Button } from "@/components/ui/button";
 import { FilePenLine, UserCheck } from "lucide-react";
 
@@ -36,19 +30,7 @@ export default function Page() {
   return (
     <div className="bg-th-gray-100 py-8">
       <div className="page-container">
-        <Breadcrumb className="mb-4">
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/instructions-guidance">
-                Instruction - Guidance
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageBreadcrumb items={[{ label: "Instruction - Guidance", href: "/instructions-guidance" }]} />
 
         <h1 className="text-2xl md:text-[28px] font-normal text-th-gray-950 leading-tight mb-3">
           Instruction - Guidance
@@ -94,7 +76,7 @@ export default function Page() {
             variant="primary"
             size="primary"
             
-            onClick={() => router.push("/")}
+            onClick={() => router.push("/iom-company/good-to-know")}
           >
             Next
           </Button>

@@ -3,14 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import { PageBreadcrumb } from "@/components/common/PageBreadcrumb";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -59,74 +52,75 @@ function AddressSection({
       </h2>
 
       {children}
+      <div className="w-full md:max-w-[964px]">
+        <div
+          className={`grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5 ${disabled ? "opacity-50 pointer-events-none" : ""}`}
+        >
+          <div>
+            <Label htmlFor={`${id}-premises`}>
+              Premisses / Building Name &amp; No
+            </Label>
+            <Input
+              id={`${id}-premises`}
+              type="text"
+              placeholder="Please enter"
+              value={values.premises}
+              onChange={(e) => onChange("premises", e.target.value)}
+            />
+          </div>
 
-      <div
-        className={`grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5 ${disabled ? "opacity-50 pointer-events-none" : ""}`}
-      >
-        <div>
-          <Label htmlFor={`${id}-premises`}>
-            Premisses / Building Name &amp; No
-          </Label>
-          <Input
-            id={`${id}-premises`}
-            type="text"
-            placeholder="Please enter"
-            value={values.premises}
-            onChange={(e) => onChange("premises", e.target.value)}
-          />
-        </div>
+          <div>
+            <Label htmlFor={`${id}-street`}>Street Name</Label>
+            <Input
+              id={`${id}-street`}
+              type="text"
+              placeholder="Please enter"
+              value={values.streetName}
+              onChange={(e) => onChange("streetName", e.target.value)}
+            />
+          </div>
 
-        <div>
-          <Label htmlFor={`${id}-street`}>Street Name</Label>
-          <Input
-            id={`${id}-street`}
-            type="text"
-            placeholder="Please enter"
-            value={values.streetName}
-            onChange={(e) => onChange("streetName", e.target.value)}
-          />
-        </div>
+          <div>
+            <Label htmlFor={`${id}-city`}>City/Town</Label>
+            <Input
+              id={`${id}-city`}
+              type="text"
+              placeholder="Please enter"
+              value={values.city}
+              onChange={(e) => onChange("city", e.target.value)}
+            />
+          </div>
 
-        <div>
-          <Label htmlFor={`${id}-city`}>City/Town</Label>
-          <Input
-            id={`${id}-city`}
-            type="text"
-            placeholder="Please enter"
-            value={values.city}
-            onChange={(e) => onChange("city", e.target.value)}
-          />
-        </div>
+          <div>
+            <Label htmlFor={`${id}-county`}>County/District</Label>
+            <Input
+              id={`${id}-county`}
+              type="text"
+              placeholder="Please enter"
+              value={values.county}
+              onChange={(e) => onChange("county", e.target.value)}
+            />
+          </div>
 
-        <div>
-          <Label htmlFor={`${id}-county`}>County/District</Label>
-          <Input
-            id={`${id}-county`}
-            type="text"
-            placeholder="Please enter"
-            value={values.county}
-            onChange={(e) => onChange("county", e.target.value)}
-          />
-        </div>
+          <div>
+            <Label>Country</Label>
+            <CustomSelectWithIcon
+              value={values.country}
+              onChange={(v) => onChange("country", v)}
+              placeholder="Select"
+            />
+          </div>
 
-        <div>
-          <Label>Country</Label>
-          <CustomSelectWithIcon
-            value={values.country}
-            onChange={(v) => onChange("country", v)}
-            placeholder="Select"
-          />
-        </div>
-
-        <div>
-          <Label htmlFor={`${id}-postcode`}>Post Code/Zip Code</Label>
-          <Input
-            id={`${id}-postcode`}
-            type="text"
-            placeholder="Please enter"
-            value={values.postCode}
-            onChange={(e) => onChange("postCode", e.target.value)}
-          />
+          <div>
+            <Label htmlFor={`${id}-postcode`}>Post Code/Zip Code</Label>
+            <Input
+              id={`${id}-postcode`}
+              type="text"
+              placeholder="Please enter"
+              value={values.postCode}
+              onChange={(e) => onChange("postCode", e.target.value)}
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -175,17 +169,7 @@ export default function Page() {
   return (
     <div className="bg-background py-8">
       <div className="page-container">
-        <Breadcrumb className="mb-4">
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>Address Details</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <PageBreadcrumb items={[{ label: "Address Details" }]} />
 
         <h1 className="text-2xl md:text-[28px] font-normal text-th-gray-950 leading-tight mb-6">
           Address Details
@@ -209,95 +193,96 @@ export default function Page() {
           <h2 className="text-lg md:text-xl font-medium text-th-gray-800 mb-4">
             Mailing Address Details
           </h2>
-
-          <div className="flex flex-col gap-3 mb-5">
-            <label className="flex items-center gap-2 cursor-pointer w-fit">
-              <Checkbox
-                checked={sameAsRegistered}
-                onCheckedChange={(v) => handleSameAsRegistered(v === true)}
-              />
-              <span className="text-sm text-th-gray-800 select-none">
-                Same as Registered Address
-              </span>
-            </label>
-            <label className="flex items-center gap-2 cursor-pointer w-fit">
-              <Checkbox
-                checked={sameAsTrading}
-                onCheckedChange={(v) => handleSameAsTrading(v === true)}
-              />
-              <span className="text-sm text-th-gray-800 select-none">
-                Same as Trading Address
-              </span>
-            </label>
-          </div>
-
-          <div
-            className={`grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5 ${mailingDisabled ? "opacity-50 pointer-events-none" : ""}`}
-          >
-            <div>
-              <Label htmlFor="mailing-premises">
-                Premisses / Building Name &amp; No
-              </Label>
-              <Input
-                id="mailing-premises"
-                type="text"
-                placeholder="Please enter"
-                value={mailingValues.premises}
-                onChange={(e) => updateMailing("premises", e.target.value)}
-              />
+          <div className="w-full md:max-w-[964px]">
+            <div className="flex flex-col gap-3 mb-5">
+              <label className="flex items-center gap-2 cursor-pointer w-fit">
+                <Checkbox
+                  checked={sameAsRegistered}
+                  onCheckedChange={(v) => handleSameAsRegistered(v === true)}
+                />
+                <span className="text-sm text-th-gray-800 select-none">
+                  Same as Registered Address
+                </span>
+              </label>
+              <label className="flex items-center gap-2 cursor-pointer w-fit">
+                <Checkbox
+                  checked={sameAsTrading}
+                  onCheckedChange={(v) => handleSameAsTrading(v === true)}
+                />
+                <span className="text-sm text-th-gray-800 select-none">
+                  Same as Trading Address
+                </span>
+              </label>
             </div>
 
-            <div>
-              <Label htmlFor="mailing-street">Street Name</Label>
-              <Input
-                id="mailing-street"
-                type="text"
-                placeholder="Please enter"
-                value={mailingValues.streetName}
-                onChange={(e) => updateMailing("streetName", e.target.value)}
-              />
-            </div>
+            <div
+              className={`grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5 ${mailingDisabled ? "opacity-50 pointer-events-none" : ""}`}
+            >
+              <div>
+                <Label htmlFor="mailing-premises">
+                  Premisses / Building Name &amp; No
+                </Label>
+                <Input
+                  id="mailing-premises"
+                  type="text"
+                  placeholder="Please enter"
+                  value={mailingValues.premises}
+                  onChange={(e) => updateMailing("premises", e.target.value)}
+                />
+              </div>
 
-            <div>
-              <Label htmlFor="mailing-city">City/Town</Label>
-              <Input
-                id="mailing-city"
-                type="text"
-                placeholder="Please enter"
-                value={mailingValues.city}
-                onChange={(e) => updateMailing("city", e.target.value)}
-              />
-            </div>
+              <div>
+                <Label htmlFor="mailing-street">Street Name</Label>
+                <Input
+                  id="mailing-street"
+                  type="text"
+                  placeholder="Please enter"
+                  value={mailingValues.streetName}
+                  onChange={(e) => updateMailing("streetName", e.target.value)}
+                />
+              </div>
 
-            <div>
-              <Label htmlFor="mailing-county">County/District</Label>
-              <Input
-                id="mailing-county"
-                type="text"
-                placeholder="Please enter"
-                value={mailingValues.county}
-                onChange={(e) => updateMailing("county", e.target.value)}
-              />
-            </div>
+              <div>
+                <Label htmlFor="mailing-city">City/Town</Label>
+                <Input
+                  id="mailing-city"
+                  type="text"
+                  placeholder="Please enter"
+                  value={mailingValues.city}
+                  onChange={(e) => updateMailing("city", e.target.value)}
+                />
+              </div>
 
-            <div>
-              <Label>Country</Label>
-              <CustomSelectWithIcon
-                value={mailingValues.country}
-                onChange={(v) => updateMailing("country", v)}
-                placeholder="Select"
-              />
-            </div>
+              <div>
+                <Label htmlFor="mailing-county">County/District</Label>
+                <Input
+                  id="mailing-county"
+                  type="text"
+                  placeholder="Please enter"
+                  value={mailingValues.county}
+                  onChange={(e) => updateMailing("county", e.target.value)}
+                />
+              </div>
 
-            <div>
-              <Label htmlFor="mailing-postcode">Post Code/Zip Code</Label>
-              <Input
-                id="mailing-postcode"
-                type="text"
-                placeholder="Please enter"
-                value={mailingValues.postCode}
-                onChange={(e) => updateMailing("postCode", e.target.value)}
-              />
+              <div>
+                <Label>Country</Label>
+                <CustomSelectWithIcon
+                  value={mailingValues.country}
+                  onChange={(v) => updateMailing("country", v)}
+                  placeholder="Select"
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="mailing-postcode">Post Code/Zip Code</Label>
+                <Input
+                  id="mailing-postcode"
+                  type="text"
+                  placeholder="Please enter"
+                  value={mailingValues.postCode}
+                  onChange={(e) => updateMailing("postCode", e.target.value)}
+                />
+              </div>
             </div>
           </div>
         </div>
