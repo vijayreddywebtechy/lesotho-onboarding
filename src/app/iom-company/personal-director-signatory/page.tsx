@@ -7,6 +7,7 @@ import type { SingleValue, MultiValue, ActionMeta } from "react-select";
 
 import { PageBreadcrumb } from "@/components/common/PageBreadcrumb";
 import { Button } from "@/components/ui/button";
+import PageHeading from "@/components/common/PageHeading";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -480,9 +481,7 @@ export default function Page() {
       <div className="page-container">
         <PageBreadcrumb items={[{ label: "Personal Director / Signatory" }]} />
 
-        <h1 className="text-2xl md:text-[28px] font-normal text-th-gray-950 leading-tight mb-6">
-          Personal Director / Signatory
-        </h1>
+        <PageHeading title="Personal Director / Signatory" />
 
         {persons.map((person, index) => (
           <PersonCard

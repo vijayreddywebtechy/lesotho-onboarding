@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 
 import { PageBreadcrumb } from "@/components/common/PageBreadcrumb";
 import { Button } from "@/components/ui/button";
+import PageHeading from "@/components/common/PageHeading";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -171,9 +172,7 @@ export default function Page() {
       <div className="page-container">
         <PageBreadcrumb items={[{ label: "Address Details" }]} />
 
-        <h1 className="text-2xl md:text-[28px] font-normal text-th-gray-950 leading-tight mb-6">
-          Address Details
-        </h1>
+        <PageHeading title="Address Details" />
 
         <AddressSection
           title="Registered Address Details"

@@ -50,7 +50,7 @@ const Page = () => {
         />
 
         <div className="mt-5">
-          <Button variant="primary" size="primary" onClick={() => router.push("/iom-company/before-we-start")}>
+          <Button variant="primary" size="primary" onClick={() => router.push("/iom-trust/before-we-start")}>
             <CirclePlus className="size-6" strokeWidth={1.5} />
             ADD APPLICATION
           </Button>

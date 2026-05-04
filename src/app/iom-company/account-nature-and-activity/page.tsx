@@ -6,6 +6,7 @@ import type { SingleValue, MultiValue, ActionMeta } from "react-select";
 
 import { PageBreadcrumb } from "@/components/common/PageBreadcrumb";
 import { Button } from "@/components/ui/button";
+import PageHeading from "@/components/common/PageHeading";
 import { Label } from "@/components/ui/label";
 import CustomSelect, {
   type SelectOption,
@@ -94,10 +95,7 @@ export default function Page() {
       <div className="page-container">
         <PageBreadcrumb items={[{ label: "Account Nature and Activity" }]} />
 
-        {/* Page Title */}
-        <h1 className="text-2xl md:text-[28px] font-normal text-th-gray-950 leading-tight mb-6">
-          Account Nature and Activity
-        </h1>
+        <PageHeading title="Account Nature and Activity" />
 
         {/* Account Nature */}
         <div className="border border-th-gray-200 rounded-xl bg-white mb-4 px-4 md:px-6 py-6">

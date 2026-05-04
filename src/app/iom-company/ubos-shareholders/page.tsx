@@ -7,6 +7,7 @@ import { Info } from "lucide-react";
 
 import { PageBreadcrumb } from "@/components/common/PageBreadcrumb";
 import { Button } from "@/components/ui/button";
+import PageHeading from "@/components/common/PageHeading";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import CustomSelect, {
@@ -47,9 +48,7 @@ export default function Page() {
           ]}
         />
 
-        <h1 className="text-2xl md:text-[28px] font-normal text-th-gray-950 leading-tight mb-6">
-          Ultimate Beneficial Owners (UBOs) and Shareholders
-        </h1>
+        <PageHeading title="Ultimate Beneficial Owners (UBOs) and Shareholders" />
 
         <div className="border border-th-gray-200 rounded-xl bg-white mb-4 px-4 md:px-6 py-6">
           <div className="w-full md:max-w-[964px]">

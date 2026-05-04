@@ -6,6 +6,7 @@ import { ChevronUp, ChevronDown, CirclePlus } from "lucide-react";
 
 import { PageBreadcrumb } from "@/components/common/PageBreadcrumb";
 import { Button } from "@/components/ui/button";
+import PageHeading from "@/components/common/PageHeading";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { CustomSelectWithIcon } from "@/components/common/CustomSelectWithIcon";
@@ -283,9 +284,7 @@ export default function Page() {
       <div className="page-container">
         <PageBreadcrumb items={[{ label: "Corporate Director" }]} />
 
-        <h1 className="text-2xl md:text-[28px] font-normal text-th-gray-950 leading-tight mb-6">
-          Corporate Director
-        </h1>
+        <PageHeading title="Corporate Director" />
 
         {directors.map((director, index) => (
           <DirectorCard

@@ -7,6 +7,7 @@ import type { SingleValue, MultiValue, ActionMeta } from "react-select";
 
 import { PageBreadcrumb } from "@/components/common/PageBreadcrumb";
 import { Button } from "@/components/ui/button";
+import PageHeading from "@/components/common/PageHeading";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -485,9 +486,7 @@ export default function Page() {
           items={[{ label: "Additional Persons with Control" }]}
         />
 
-        <h1 className="text-2xl md:text-[28px] font-normal text-th-gray-950 leading-tight mb-6">
-          Additional Persons with Control
-        </h1>
+        <PageHeading title="Additional Persons with Control" />
 
         {persons.map((person, index) => (
           <PersonCard
