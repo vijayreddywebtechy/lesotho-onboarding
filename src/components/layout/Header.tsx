@@ -14,7 +14,12 @@ import {
 } from "lucide-react";
 import logo from "@/assets/images/logos/standardbank-logo.svg";
 
-const globalLinks = [{ label: "Global label 1", href: "#" }];
+const globalLinks = [
+  { label: "Global label 1", href: "#" },
+  { label: "Global label 2", href: "#" },
+  { label: "Global label 3", href: "#" },
+  { label: "Global label 4", href: "#" },
+  ];
 
 const navLinks = [
   { label: "Dashboard", href: "/dashboard" },
