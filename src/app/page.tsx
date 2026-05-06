@@ -39,10 +39,14 @@ export default function Home() {
   return (
     <div className="flex min-h-screen">
       {/* ── Left panel: event banner ── */}
-      <div
-        className="relative hidden md:flex md:w-[55%] lg:w-[60%] flex-col justify-end overflow-hidden bg-center bg-no-repeat bg-contain"
-        style={{ backgroundImage: `url(${loginContainerImg.src})` }}
-      >
+      <div className="relative hidden md:flex md:w-[55%] lg:w-[60%] flex-col justify-end overflow-hidden">
+        <Image
+          src={loginContainerImg}
+          alt={featuredEvent.title}
+          fill
+          className="object-contain object-center bg-th-gray-100"
+          priority
+        />
         {/* event meta */}
         <div className="relative z-10 p-8 md:p-12 lg:p-20 text-white hidden">
           <p className="text-lg md:text-2xl font-medium mb-3 tracking-wide">

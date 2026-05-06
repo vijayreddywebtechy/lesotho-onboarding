@@ -372,7 +372,7 @@ export default function NewOnboardingPage() {
               title="Successfully onboarded"
               referenceLabel="Your CIF Number is"
               referenceNumber={cifNumber}
-              onDone={() => router.push("/onboarding")}
+              onDone={() => router.push("/dashboard")}
             />
           ) : (
             <>
