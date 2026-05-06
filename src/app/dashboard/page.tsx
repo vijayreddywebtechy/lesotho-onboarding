@@ -77,7 +77,7 @@ export default function DashboardPage() {
         {/* Welcome banner */}
         <div className="page-container pt-8 pb-6 flex sm:flex-row flex-col sm:items-center justify-between gap-4 z-10 relative">
           <div>
-            <p className="text-sm text-white/70 mb-1">Welcome back</p>
+            <p className="text-sm text-white font-medium mb-1">Welcome back</p>
             <h1 className="text-2xl md:text-3xl font-medium text-white">
               John Jacob
             </h1>
