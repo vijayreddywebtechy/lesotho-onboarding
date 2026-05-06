@@ -79,7 +79,7 @@ export default function Home() {
         </div>
 
         {/* centered auth content */}
-        <div className="flex flex-1 flex-col items-center justify-center px-8 py-10 md:px-12">
+        <div className="flex flex-1 flex-col items-center justify-center px-6 py-10 md:px-12">
           <div className="w-full max-w-sm flex flex-col items-center">
             {/* logo */}
             <Image
@@ -99,7 +99,7 @@ export default function Home() {
             </p>
 
             {/* greeting */}
-            <p className="text-xl sm:text-2xl md:text-3xl text-th-gray-900 mb-6 md:mb-10">
+            <p className="text-xl sm:text-2xl md:text-3xl text-th-gray-700 mb-6 md:mb-8">
               {platformConfig.greeting}
             </p>
 
@@ -137,7 +137,7 @@ export default function Home() {
         </div>
 
         {/* legal footer */}
-        <p className="px-8 pb-6 text-center text-[11px] text-th-gray-600 leading-relaxed max-w-sm mx-auto">
+        <p className="px-4 pb-6 text-center text-[11px] text-th-gray-600 leading-relaxed max-w-lg mx-auto">
           {platformConfig.legalText}
         </p>
       </div>
