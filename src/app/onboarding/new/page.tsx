@@ -296,7 +296,9 @@ export default function NewOnboardingPage() {
   const [clientType, setClientType] = useState<SelectOption | null>(null);
   const [businessClassification, setBusinessClassification] =
     useState<SelectOption | null>(null);
-  const [kycLocation, setKycLocation] = useState<SelectOption | null>(null);
+	    const [kycLocation, setKycLocation] = useState<SelectOption | null>(
+    { value: "sbls", label: "SBLS - Standard Lesotho Bank Ltd" },
+  );
   const [businessSubClassification, setBusinessSubClassification] =
     useState<SelectOption | null>(null);
   const [isicCode, setIsicCode] = useState<SelectOption | null>(null);
