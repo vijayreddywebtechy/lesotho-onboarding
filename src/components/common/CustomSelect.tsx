@@ -62,14 +62,14 @@ export default function CustomSelect({
       height: "48px",
       minHeight: "48px",
       borderRadius: "8px",
-      borderColor: state.isFocused ? "#0062E1" : "#5C6C80",
+      borderColor: state.isFocused ? "#0051FF" : "#697786",
       boxShadow: state.isFocused ? "none" : "none",
       fontSize: "16px",
       "@media (max-width: 768px)": {
         fontSize: "14px",
       },
       "&:hover": {
-        borderColor: "#0062E1",
+        borderColor: "#0051FF",
       },
     }),
 
@@ -84,7 +84,7 @@ export default function CustomSelect({
 
     placeholder: (base) => ({
       ...base,
-      color: "#5C6C80",
+      color: "#697786",
       fontSize: "16px",
       gridArea: "1 / 1 / 2 / 3",
       "@media (max-width: 768px)": {

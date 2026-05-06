@@ -159,7 +159,7 @@ export function CurrencyInput({
 
   return (
     <div
-      className={`flex h-12 w-full rounded-lg border border-[#5C6C80] bg-white overflow-hidden transition-colors hover:border-[#0062E1] focus-within:border-[#0062E1] ${className}`}
+      className={`flex h-12 w-full rounded-lg border border-th-gray-600 bg-white overflow-hidden transition-colors hover:border-th-primary-500 focus-within:border-th-primary-500 ${className}`}
     >
       {/* Currency react-select */}
       <div className="shrink-0">
