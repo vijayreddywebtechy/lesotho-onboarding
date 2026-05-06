@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { bentonSansPro } from "@/lib/fonts";
-import { MainLayout } from "@/components/layout/main-layout";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SBO BCB Onboarding",
-  description: "Standard Bank Online Business Current Banking Onboarding",
+  title: " Lesotho Goldtier Onboarding",
+  description: " Lesotho Goldtier Onboarding Application",
 };
 
 export default function RootLayout({
@@ -16,7 +15,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={bentonSansPro.variable}>
       <body className="font-sans">
-        <MainLayout>{children}</MainLayout>
+        {children}
       </body>
     </html>
   );

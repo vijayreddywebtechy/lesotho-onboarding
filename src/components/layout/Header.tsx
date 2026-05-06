@@ -19,14 +19,13 @@ const globalLinks = [
   { label: "Global label 2", href: "#" },
   { label: "Global label 3", href: "#" },
   { label: "Global label 4", href: "#" },
-  ];
+  { label: "Global label 5", href: "#" },
+  { label: "Global label 6", href: "#" },
+];
 
 const navLinks = [
   { label: "Dashboard", href: "/dashboard" },
-  { label: "Page 1", href: "/events" },
-  { label: "Page 2", href: "/insights" },
-  { label: "Page 3", href: "/qr-check-in" },
-  { label: "Page 4", href: "/campaigns" },
+  { label: "My Queries", href: "/my-queries" },
 ];
 
 const navLinkClass =
