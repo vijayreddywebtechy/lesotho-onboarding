@@ -20,6 +20,7 @@ interface DialOption {
 
 const DIAL_CODES: DialOption[] = [
   { value: "+27", label: "+27" },
+  { value: "+213", label: "+213" },
   { value: "+1", label: "+1" },
   { value: "+44", label: "+44" },
   { value: "+49", label: "+49" },

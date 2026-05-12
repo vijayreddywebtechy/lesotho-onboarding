@@ -14,10 +14,15 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import CustomSelect, {
   type SelectOption,
 } from "@/components/common/CustomSelect";
-import { CustomSelectWithIcon } from "@/components/common/CustomSelectWithIcon";
+import {
+  CustomSelectWithIcon,
+  countries,
+} from "@/components/common/CustomSelectWithIcon";
 import { PhoneInput } from "@/components/common/PhoneInput";
 import { MainLayout } from "@/components/layout/main-layout";
 import { isicCodeOptions } from "@/components/common/ISICCodeSelect";
+import { buildNewCustomerRequestXml } from "@/lib/onboarding/newCustomerXml";
+import { phoneCountryFromDialCode } from "@/lib/onboarding/phoneCountry";
 
 // ── Options ────────────────────────────────────────────────────────────────────
 
@@ -284,6 +289,44 @@ const designationOptions: SelectOption[] = [
   { value: "other", label: "Other" },
 ];
 
+// ── Sample Data ───────────────────────────────────────────────────────────────
+
+const SAMPLE_DATA = {
+  clientFirstName: "Testing",
+  clientMiddleName: "Home",
+  clientLastName: "Mark",
+  clientType: { value: "non_financial_business", label: "Non-Financial Business" } as SelectOption,
+  businessClassification: { value: "corporation", label: "Corporation" } as SelectOption,
+  kycLocation: { value: "sbls", label: "SBLS - Standard Lesotho Bank Ltd" } as SelectOption,
+  businessSubClassification: { value: "corporation", label: "Corporation" } as SelectOption,
+  isicCode: { value: "01111", label: "01111 - Growing of cereals" } as SelectOption,
+  clientSector: { value: "consumer", label: "Consumer" } as SelectOption,
+  clientSubsector: { value: "agriculture", label: "Agriculture" } as SelectOption,
+  sourceOfWealth: { value: "retained_income_trading", label: "Retained income from trading subsidiaries" } as SelectOption,
+  sourceOfFunds: "Revenue generated from agricultural operations including cereal crop sales.",
+  sourceOfFundsType: { value: "profit_from_business", label: "Profit from Business Activity" } as SelectOption,
+  streetAddress1: "92 Delvers Street",
+  streetAddress2: "",
+  streetAddress3: "",
+  streetAddress4: "",
+  country: "ZA",
+  city: "Johannesburg",
+  region: "Gauteng",
+  suburb: "Johannesburg Central",
+  postalCode: "2000",
+  activelyTrades: "yes",
+  contactFirstName: "Ikyatha",
+  contactLastName: "Test",
+  contactInitials: "IT",
+  designation: { value: "ceo", label: "CEO" } as SelectOption,
+  contactEmail: "ikyatha.n@gmail.com",
+  dialCode: "+213",
+  contactPhone: "0694114822",
+  highRiskBusiness: { value: "no", label: "No" } as SelectOption,
+  natureOfRelationship: { value: "new", label: "New" } as SelectOption,
+  anticipatedActivity: "Regular agricultural commodity transactions with moderate volume.",
+} as const;
+
 // ── Page ───────────────────────────────────────────────────────────────────────
 
 export default function NewOnboardingPage() {
@@ -296,9 +339,10 @@ export default function NewOnboardingPage() {
   const [clientType, setClientType] = useState<SelectOption | null>(null);
   const [businessClassification, setBusinessClassification] =
     useState<SelectOption | null>(null);
-	    const [kycLocation, setKycLocation] = useState<SelectOption | null>(
-    { value: "sbls", label: "SBLS - Standard Lesotho Bank Ltd" },
-  );
+	    const [kycLocation, setKycLocation] = useState<SelectOption | null>({
+    value: "sbls",
+    label: "SBLS - Standard Lesotho Bank Ltd",
+  });
   const [businessSubClassification, setBusinessSubClassification] =
     useState<SelectOption | null>(null);
   const [isicCode, setIsicCode] = useState<SelectOption | null>(null);
@@ -353,14 +397,170 @@ export default function NewOnboardingPage() {
   const [anticipatedActivity, setAnticipatedActivity] = useState("");
 
   const [submitted, setSubmitted] = useState(false);
-
-  const cifNumber = "381799199139";
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [successReference, setSuccessReference] = useState<string | null>(
+    null,
+  );
 
   function sel(setter: (v: SelectOption | null) => void) {
     return (
       newValue: SingleValue<SelectOption> | MultiValue<SelectOption>,
       _: ActionMeta<SelectOption>,
     ) => setter(newValue as SelectOption | null);
+  }
+
+  function loadSampleData() {
+    setClientFirstName(SAMPLE_DATA.clientFirstName);
+    setClientMiddleName(SAMPLE_DATA.clientMiddleName);
+    setClientLastName(SAMPLE_DATA.clientLastName);
+    setClientType(SAMPLE_DATA.clientType);
+    setBusinessClassification(SAMPLE_DATA.businessClassification);
+    setKycLocation(SAMPLE_DATA.kycLocation);
+    setBusinessSubClassification(SAMPLE_DATA.businessSubClassification);
+    setIsicCode(SAMPLE_DATA.isicCode);
+    setClientSector(SAMPLE_DATA.clientSector);
+    setClientSubsector(SAMPLE_DATA.clientSubsector);
+    setSourceOfWealth(SAMPLE_DATA.sourceOfWealth);
+    setSourceOfFunds(SAMPLE_DATA.sourceOfFunds);
+    setSourceOfFundsType(SAMPLE_DATA.sourceOfFundsType);
+    setStreetAddress1(SAMPLE_DATA.streetAddress1);
+    setStreetAddress2(SAMPLE_DATA.streetAddress2);
+    setStreetAddress3(SAMPLE_DATA.streetAddress3);
+    setStreetAddress4(SAMPLE_DATA.streetAddress4);
+    setCountry(SAMPLE_DATA.country);
+    setCity(SAMPLE_DATA.city);
+    setRegion(SAMPLE_DATA.region);
+    setSuburb(SAMPLE_DATA.suburb);
+    setPostalCode(SAMPLE_DATA.postalCode);
+    setActivelyTrades(SAMPLE_DATA.activelyTrades);
+    setContactFirstName(SAMPLE_DATA.contactFirstName);
+    setContactLastName(SAMPLE_DATA.contactLastName);
+    setContactInitials(SAMPLE_DATA.contactInitials);
+    setDesignation(SAMPLE_DATA.designation);
+    setContactEmail(SAMPLE_DATA.contactEmail);
+    setDialCode(SAMPLE_DATA.dialCode);
+    setContactPhone(SAMPLE_DATA.contactPhone);
+    setHighRiskBusiness(SAMPLE_DATA.highRiskBusiness);
+    setNatureOfRelationship(SAMPLE_DATA.natureOfRelationship);
+    setAnticipatedActivity(SAMPLE_DATA.anticipatedActivity);
+  }
+
+  const countryLabel =
+    countries.find((c) => c.value === country)?.label ?? country;
+
+  const legalEntityName = [clientFirstName, clientMiddleName, clientLastName]
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .join(" ");
+
+  const expectedProductsLabel = [clientSector?.label, clientSubsector?.label]
+    .filter(Boolean)
+    .join(" — ");
+
+  async function handleSubmit() {
+    setSubmitError(null);
+    setIsSubmitting(true);
+    try {
+      const xml = buildNewCustomerRequestXml({
+        salesforceId:
+          process.env.NEXT_PUBLIC_ONBOARDING_SALESFORCE_ID?.trim() ||
+          "0019O00001ZLYIBQA5",
+        clientTypeOnBoard: clientType?.label ?? "",
+        businessClassification: businessClassification?.label ?? "",
+        entitySubclassification: businessSubClassification?.label ?? "",
+        kycTeamLocation: kycLocation?.label ?? "",
+        name: legalEntityName,
+        firstName: clientFirstName,
+        middleName: clientMiddleName,
+        lastName: clientLastName,
+        bsr: "",
+        clientCoordinatorName: "",
+        clientCoordinatorDivision: businessBankingDefault,
+        primaryRelationshipHolder: clientCoordinatorDivision,
+        registrationNumber,
+        highRiskBusiness: highRiskBusiness?.label ?? "",
+        isicCode: isicCode?.label ?? "",
+        expectedProducts: expectedProductsLabel,
+        sourceOfWealth: sourceOfWealth?.label ?? "",
+        sourceOfFunds,
+        sourceOfFundsAmt: "",
+        sourceOfFundsType: sourceOfFundsType?.label ?? "",
+        relationshipNature: natureOfRelationship?.label ?? "",
+        anticipatedActivity,
+        streetAddr1: streetAddress1,
+        streetAddr2: streetAddress2,
+        streetAddr3: streetAddress3,
+        streetAddr4: streetAddress4,
+        country: countryLabel,
+        city,
+        region,
+        suburb,
+        postalCode,
+        entityActivelyTrades: activelyTrades === "yes" ? "Yes" : "No",
+        bankRepMeetClient: "",
+        phaseProfessionalClient: "",
+        internalContacts: [],
+        custContacts: [
+          {
+            firstName: contactFirstName,
+            lastName: contactLastName,
+            initials: contactInitials,
+            designation: designation?.label ?? "",
+            email: contactEmail,
+            phoneCountry: phoneCountryFromDialCode(dialCode),
+            phoneNum: [dialCode, contactPhone].filter(Boolean).join(" ").trim(),
+          },
+        ],
+        products: [
+          { productGroup: "To be added later", productBusinessUnit: "Compliance" },
+        ],
+      });
+
+      const res = await fetch("/api/onboarding/new-customer", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/xml",
+          Accept: "application/json",
+        },
+        body: xml,
+      });
+
+      let data: {
+        ok?: boolean;
+        referenceNumber?: string;
+        error?: string;
+        details?: string;
+      };
+      try {
+        data = (await res.json()) as typeof data;
+      } catch {
+        setSubmitError("Invalid response from server.");
+        return;
+      }
+
+      if (!res.ok) {
+        const detail =
+          typeof data.details === "string" && data.details
+            ? ` ${data.details}`
+            : "";
+        setSubmitError(
+          (data.error ?? "Request failed") + detail,
+        );
+        return;
+      }
+
+      setSuccessReference(
+        data.referenceNumber?.trim() || registrationNumber,
+      );
+      setSubmitted(true);
+    } catch (e) {
+      setSubmitError(
+        e instanceof Error ? e.message : "Network error. Please try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -372,13 +572,24 @@ export default function NewOnboardingPage() {
           {submitted ? (
             <SubmissionSuccess
               title="Successfully onboarded"
-              referenceLabel="Your CIF Number is"
-              referenceNumber={cifNumber}
+              referenceLabel="Your reference is"
+              referenceNumber={successReference ?? registrationNumber}
               onDone={() => router.push("/dashboard")}
             />
           ) : (
             <>
               <PageHeading title="New Onboarding" />
+              <div className="flex justify-end mb-2">
+                <Button
+                  variant="outline-primary"
+                  size="primary"
+                  type="button"
+                  onClick={loadSampleData}
+                  className="text-sm"
+                >
+                  Load Sample Data
+                </Button>
+              </div>
 
               {/* ── Client Details ── */}
               <div className="border border-th-gray-200 rounded-xl bg-white mb-4 px-4 md:px-6 py-6">
@@ -832,26 +1043,38 @@ export default function NewOnboardingPage() {
               </div>
 
               {/* ── Actions ── */}
-              <div className="border border-th-gray-200 px-4 md:px-6 py-6 rounded-xl bg-white flex items-center justify-between gap-4">
-                <Button
-                  variant="link"
-                  size="primary"
-                  className="uppercase tracking-wide text-th-primary-500 hover:bg-th-primary-500/10 hover:no-underline"
-                  onClick={() => router.push("/onboarding")}
-                >
-                  Cancel
-                </Button>
-                <div className="flex items-center gap-3">
-                  <Button variant="outline-primary" size="primary">
-                    Save
-                  </Button>
-                  <Button
-                    variant="primary"
-                    size="primary"
-                    onClick={() => setSubmitted(true)}
+              <div className="border border-th-gray-200 px-4 md:px-6 py-6 rounded-xl bg-white flex flex-col gap-4">
+                {submitError && (
+                  <p
+                    className="text-sm text-red-600"
+                    role="alert"
                   >
-                    Submit
+                    {submitError}
+                  </p>
+                )}
+                <div className="flex items-center justify-between gap-4">
+                  <Button
+                    variant="link"
+                    size="primary"
+                    className="uppercase tracking-wide text-th-primary-500 hover:bg-th-primary-500/10 hover:no-underline"
+                    onClick={() => router.push("/onboarding")}
+                    disabled={isSubmitting}
+                  >
+                    Cancel
                   </Button>
+                  <div className="flex items-center gap-3">
+                    <Button variant="outline-primary" size="primary">
+                      Save
+                    </Button>
+                    <Button
+                      variant="primary"
+                      size="primary"
+                      onClick={() => void handleSubmit()}
+                      disabled={isSubmitting}
+                    >
+                      {isSubmitting ? "Submitting…" : "Submit"}
+                    </Button>
+                  </div>
                 </div>
               </div>
             </>
